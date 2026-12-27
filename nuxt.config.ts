@@ -1,5 +1,5 @@
 export default defineNuxtConfig({
-  modules: ['@element-plus/nuxt'],
+  modules: ['@element-plus/nuxt', '@nuxt/eslint'],
   compatibilityDate: '2026-12-01',
   css: ['~/assets/css/main.css'],
   app: {

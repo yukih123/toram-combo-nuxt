@@ -14,6 +14,7 @@ npm install
 npm run dev        # http://localhost:3000
 npm test           # unit tests
 npm run typecheck
+npm run lint       # lint:fix to auto-fix
 npm run generate   # static site in .output/public
 ```
 
