@@ -1,5 +1,11 @@
 export const changelog: { date: string, items: string[] }[] = [
   {
+    date: '2026/12/27',
+    items: [
+      '特殊効果による威力の増減を表示するようにしました。',
+    ],
+  },
+  {
     date: '2025/07/22',
     items: [
       '2024年2月以降に追加されたスキルを追加しました。',

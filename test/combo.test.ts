@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { EffectKey } from '~/data/effects'
 import { skillCategories } from '~/data/skills'
-import { calcMp, calcPoint, isDuplicate, type ComboStep } from '~/utils/combo'
+import { calcMp, calcPoint, calcPowerChanges, isDuplicate, type ComboStep } from '~/utils/combo'
 
 const step = (mp: number, effect: EffectKey | null = null, halve_next = false, name = `MP ${mp}`): ComboStep => ({
   skill: { name, mp, can_start: true, halve_next },
@@ -26,6 +26,28 @@ describe('calcMp', () => {
     ['充填は〆で消える', [step(100), step(500, 'fill'), step(200, 'cancel')], 100],
   ])('%s', (_, steps, expected) => {
     expect(calcMp(steps)).toBe(expected)
+  })
+})
+
+describe('calcPowerChanges', () => {
+  it.each<[string, (EffectKey | null)[], (number | null)[]]>([
+    ['威力に関係しない効果は0', [null, 'none', 'mind', 'quick'], [0, 0, 0, 0]],
+    ['強打は+50%、次は-50%', [null, 'strike', 'none', 'none'], [0, 50, -50, 0]],
+    ['強打が続くと打ち消し合う', [null, 'strike', 'strike', 'none'], [0, 50, 0, -50]],
+    ['連撃は発動するたびに下がる', [null, 'continue', 'none', 'continue'], [0, -10, 0, -20]],
+    ['充填は20%ずつ緩和', [null, 'fill', 'none', 'none', 'none', 'none'], [0, -80, -60, -40, -20, 0]],
+    [
+      '2つ目の充填は1つ目が終わるまで緩和されず、下限は-90%',
+      [null, 'fill', 'fill', 'none', 'none', 'none', 'none', 'none', 'none'],
+      [0, -80, -90, -90, -90, -80, -60, -40, -20],
+    ],
+    ['吸血は次から血気になり、上限は+50%', [null, 'bloodsuck', 'none', 'strike'], [0, 0, 12, 50]],
+    ['〆以降は発動しない', [null, 'strike', 'cancel', 'none'], [0, 50, null, null]],
+  ])('%s', (_, effects, expected) => {
+    expect(calcPowerChanges(effects.map(effect => step(100, effect)))).toEqual(expected)
+  })
+  it('未選択の行はnull', () => {
+    expect(calcPowerChanges([step(100), blank])).toEqual([0, null])
   })
 })
 

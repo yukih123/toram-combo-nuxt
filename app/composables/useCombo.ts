@@ -10,6 +10,7 @@ export function useCombo() {
 
   const rows = ref<ComboRow[]>([createRow()])
   const mp = computed(() => calcMp(rows.value))
+  const powerChanges = computed(() => calcPowerChanges(rows.value))
   const point = computed(() => calcPoint(rows.value))
   const isFull = computed(() => point.value >= MAX_COMBO_POINT)
 
@@ -25,5 +26,5 @@ export function useCombo() {
     rows.value[0]!.effect = null
   }
 
-  return { rows, mp, point, isFull, ensureBlankRow, deleteRow }
+  return { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow }
 }

@@ -67,6 +67,52 @@ export function calcMp(steps: readonly ComboStep[]): number {
   return sum + Math.max(filledMp, 0)
 }
 
+const MIN_POWER_CHANGE = -90
+const MAX_POWER_CHANGE = 50
+/** 充填の威力低下が続くスキル数(付与したスキルを含む) */
+const FILL_LENGTH = 4
+
+/** 各行の特殊効果による威力の増減(%)。スキル未選択の行と〆以降は発動しないのでnull。 */
+export function calcPowerChanges(steps: readonly ComboStep[]): (number | null)[] {
+  let continueCount = 0
+  let bloodPower = 0
+  let canceled = false
+  /** 充填ごとの、威力低下が緩和され始める位置 */
+  const fillStarts: number[] = []
+
+  return steps.map(({ skill, effect }, index) => {
+    if (effect === 'cancel') canceled = true
+    if (canceled || !skill) return null
+
+    // 前の吸血による血気。10秒間の効果だが、コンボの最後まで続く想定
+    let change = bloodPower
+
+    // 強打なら+50%、前が強打なら-50%
+    if (effect === 'strike') change += 50
+    if (steps[index - 1]?.effect === 'strike') change -= 50
+
+    // 連撃は発動するたびに10%ずつ下がる
+    if (effect === 'continue') {
+      continueCount++
+      change -= continueCount * 10
+    }
+
+    // 充填は-80%から20%ずつ緩和。前の充填の威力低下が終わるまでは緩和されない
+    if (effect === 'fill') {
+      const last = fillStarts.at(-1)
+      fillStarts.push(last === undefined ? index : Math.max(index, last + FILL_LENGTH))
+    }
+    for (const start of fillStarts) {
+      change -= Math.max(80 - Math.max(index - start, 0) * 20, 0)
+    }
+
+    // 吸血は次のスキルから血気になる。コンボ2なら+12%、コンボ10以降は+20%
+    if (effect === 'bloodsuck') bloodPower = Math.min(index + 11, 20)
+
+    return Math.min(Math.max(change, MIN_POWER_CHANGE), MAX_POWER_CHANGE)
+  })
+}
+
 /** コンボポイント。起点は0、以降はスキルと特殊効果(なし以外)がそれぞれ1。 */
 export function calcPoint(steps: readonly ComboStep[]): number {
   return steps.reduce((sum, { skill, effect }) => {

@@ -3,7 +3,7 @@ import { CircleCloseFilled, DeleteFilled } from '@element-plus/icons-vue'
 import { effects } from '~/data/effects'
 import { skillCategories } from '~/data/skills'
 
-const { rows, mp, point, isFull, ensureBlankRow, deleteRow } = useCombo()
+const { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow } = useCombo()
 </script>
 
 <template>
@@ -65,6 +65,9 @@ const { rows, mp, point, isFull, ensureBlankRow, deleteRow } = useCombo()
           <ElIcon><DeleteFilled /></ElIcon>
         </button>
       </div>
+      <p v-if="powerChanges[index]" class="power" :class="powerChanges[index] > 0 ? 'power-up' : 'power-down'">
+        威力 <span class="point">{{ powerChanges[index] > 0 ? `+${powerChanges[index]}%` : `${powerChanges[index]}%` }}</span>
+      </p>
       <p v-if="isDuplicate(rows, index)" class="error">
         <ElIcon><CircleCloseFilled /></ElIcon> 既に使われています
       </p>
@@ -113,6 +116,17 @@ const { rows, mp, point, isFull, ensureBlankRow, deleteRow } = useCombo()
   color: inherit;
   font-size: inherit;
   cursor: pointer;
+}
+.power {
+  margin-top: 2px;
+  padding-left: 8px;
+  font-size: smaller;
+}
+.power-up {
+  color: var(--color-power-up);
+}
+.power-down {
+  color: var(--color-power-down);
 }
 .error {
   margin-top: 2px;

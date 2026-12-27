@@ -11,6 +11,8 @@
   --color-form-bg: #ca7;
   --color-form-text: #420;
   --color-danger: #a00;
+  --color-power-up: #a00;
+  --color-power-down: #00a;
 }
 
 body, h1, p, ul {
