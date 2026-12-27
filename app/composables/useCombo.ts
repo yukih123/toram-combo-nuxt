@@ -26,5 +26,9 @@ export function useCombo() {
     rows.value[0]!.effect = null
   }
 
-  return { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow }
+  function clearRows() {
+    rows.value = [createRow()]
+  }
+
+  return { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow, clearRows }
 }

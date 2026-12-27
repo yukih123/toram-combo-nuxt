@@ -3,7 +3,7 @@ import { CircleCloseFilled, DeleteFilled } from '@element-plus/icons-vue'
 import { effects } from '~/data/effects'
 import { skillCategories } from '~/data/skills'
 
-const { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow } = useCombo()
+const { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow, clearRows } = useCombo()
 </script>
 
 <template>
@@ -73,10 +73,15 @@ const { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow } = use
       </p>
     </template>
 
-    <ul class="result">
-      <li>消費MP <span class="point">{{ mp }}</span></li>
-      <li>コンボポイント <span class="point">{{ point }}</span></li>
-    </ul>
+    <div class="footer">
+      <ul class="result">
+        <li>消費MP <span class="point">{{ mp }}</span></li>
+        <li>コンボポイント <span class="point">{{ point }}</span></li>
+      </ul>
+      <button v-if="rows.length > 1" type="button" class="clear" @click="clearRows">
+        すべてクリア
+      </button>
+    </div>
   </form>
 </template>
 
@@ -136,8 +141,22 @@ const { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow } = use
 .error .el-icon {
   vertical-align: -0.125em;
 }
-.result {
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
   margin: 20px 0 5px;
+}
+.clear {
+  padding: 5px 12px;
+  border: 1px solid;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.result {
   padding: 0;
   list-style: none;
 }
