@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { CircleCloseFilled, DeleteFilled } from '@element-plus/icons-vue'
 import { effects } from '~/data/effects'
-import { skillCategories } from '~/data/skills'
 
 const { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow, clearRows } = useCombo()
 </script>
@@ -15,28 +14,12 @@ const { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow, clearR
 
     <template v-for="(row, index) in rows" :key="row.id">
       <div class="row">
-        <ElSelect
+        <SkillSelect
           v-model="row.skill"
-          value-key="label"
-          placeholder="スキルを選択"
-          aria-label="スキル"
+          :is-first="index === 0"
           :disabled="isFull && !row.skill"
           @change="ensureBlankRow"
-        >
-          <ElOptionGroup
-            v-for="category in skillCategories"
-            :key="category.name"
-            :label="category.name"
-          >
-            <ElOption
-              v-for="skill in category.skills"
-              :key="skill.label"
-              :label="`${skill.label} ${skill.mp}`"
-              :value="skill"
-              :disabled="index === 0 && !skill.canStart"
-            />
-          </ElOptionGroup>
-        </ElSelect>
+        />
 
         <span v-if="index === 0" class="first-effect">なし</span>
         <ElSelect

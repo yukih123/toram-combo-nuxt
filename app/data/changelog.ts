@@ -4,6 +4,7 @@ export const changelog: { date: string, items: string[] }[] = [
     items: [
       '特殊効果による威力の増減を表示するようにしました。',
       'クリアボタンを追加しました。',
+      'スキルを入力して選べるようにしました。',
     ],
   },
   {
