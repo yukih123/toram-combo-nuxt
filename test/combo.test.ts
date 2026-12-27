@@ -1,13 +1,24 @@
 import { describe, expect, it } from 'vitest'
 import type { EffectKey } from '~/data/effects'
 import { skillCategories } from '~/data/skills'
-import { calcMp, calcPoint, calcPowerChanges, isDuplicate, type ComboStep } from '~/utils/combo'
+import { calcMp, calcPoint, calcPowerChanges, isDuplicate, takeUntilCancel, type ComboStep } from '~/utils/combo'
 
 const step = (mp: number, effect: EffectKey | null = null, halveNext = false, name = `MP ${mp}`, variant?: string): ComboStep => ({
   skill: { name, variant, label: name, mp, canStart: true, halveNext },
   effect,
 })
 const blank: ComboStep = { skill: null, effect: null }
+
+describe('takeUntilCancel', () => {
+  it('最初の〆より後を除く', () => {
+    const steps = [step(100), step(200, 'cancel'), step(300, 'cancel'), blank]
+    expect(takeUntilCancel(steps)).toEqual(steps.slice(0, 2))
+  })
+  it('〆がなければ全て残す', () => {
+    const steps = [step(100), step(200, 'strike'), blank]
+    expect(takeUntilCancel(steps)).toEqual(steps)
+  })
+})
 
 describe('calcMp', () => {
   it.each<[string, ComboStep[], number]>([

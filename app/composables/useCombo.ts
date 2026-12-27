@@ -8,7 +8,9 @@ export function useCombo() {
   let nextId = 0
   const createRow = (): ComboRow => ({ id: nextId++, skill: null, effect: null })
 
-  const rows = ref<ComboRow[]>([createRow()])
+  const allRows = ref<ComboRow[]>([createRow()])
+  /** 表示・計算する行。〆より後は、〆をやめたら元に戻せるようallRowsに残しておく */
+  const rows = computed(() => takeUntilCancel(allRows.value))
   const mp = computed(() => calcMp(rows.value))
   const powerChanges = computed(() => calcPowerChanges(rows.value))
   const point = computed(() => calcPoint(rows.value))
@@ -16,18 +18,18 @@ export function useCombo() {
 
   /** 最後の行が埋まったら次の入力欄を出す */
   function ensureBlankRow() {
-    if (rows.value.at(-1)?.skill !== null) rows.value.push(createRow())
+    if (allRows.value.at(-1)?.skill !== null) allRows.value.push(createRow())
   }
 
   function deleteRow(index: number) {
-    rows.value.splice(index, 1)
+    allRows.value.splice(index, 1)
     ensureBlankRow()
     // 起点には特殊効果を付けられない
-    rows.value[0]!.effect = null
+    allRows.value[0]!.effect = null
   }
 
   function clearRows() {
-    rows.value = [createRow()]
+    allRows.value = [createRow()]
   }
 
   return { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow, clearRows }

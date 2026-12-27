@@ -8,6 +8,12 @@ export interface ComboStep {
 
 export const MAX_COMBO_POINT = 20
 
+/** コンボは〆で終わるので、最初の〆までを取り出す。〆がなければ全て。 */
+export function takeUntilCancel<T extends ComboStep>(steps: readonly T[]): T[] {
+  const index = steps.findIndex(({ effect }) => effect === 'cancel')
+  return index === -1 ? [...steps] : steps.slice(0, index + 1)
+}
+
 /** コンボ全体の消費MP。スキル未選択の行があればその手前までを計算する。 */
 export function calcMp(steps: readonly ComboStep[]): number {
   let lastIndex = steps.length - 1
