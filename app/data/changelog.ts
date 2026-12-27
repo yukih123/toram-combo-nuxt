@@ -37,7 +37,7 @@ export const changelog: { date: string, items: string[] }[] = [
     ],
   },
   {
-    date: '2020/01/12',
+    date: '2021/01/12',
     items: [
       '充填のキャンセル時のMP計算を修正しました。',
     ],
