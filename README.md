@@ -3,7 +3,7 @@
 Combo MP calculator for the mobile MMORPG "Toram Online".
 
 Nuxt 4 / Vue 3 / TypeScript / Element Plus rewrite of [toram-combo](https://github.com/yukih123/toram-combo).
-For the specification, see its [wiki](https://github.com/yukih123/toram-combo/wiki).
+For the specification, see the [wiki](https://github.com/yukih123/toram-combo-nuxt/wiki).
 
 ## Development
 
