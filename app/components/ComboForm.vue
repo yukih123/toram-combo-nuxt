@@ -62,7 +62,7 @@ const { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow, clearR
         <li>コンボポイント <span class="point">{{ point }}</span></li>
       </ul>
       <button v-if="rows.length > 1" type="button" class="clear" @click="clearRows">
-        すべてクリア
+        クリア
       </button>
     </div>
   </form>
@@ -131,12 +131,13 @@ const { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow, clearR
   margin: 20px 0 5px;
 }
 .clear {
-  padding: 5px 12px;
+  padding: 3px 8px;
   border: 1px solid;
   border-radius: 4px;
   background: none;
   color: inherit;
   font: inherit;
+  font-size: small;
   cursor: pointer;
 }
 .result {
