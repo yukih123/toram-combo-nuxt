@@ -169,18 +169,3 @@ summary {
   font: inherit;
   cursor: pointer;
 }
-
-.tweet::before {
-  content: '';
-  position: relative;
-  top: -2px;
-  display: inline-block;
-  width: 26px;
-  height: 26px;
-  background: no-repeat center / cover url('/images/angel_wing.png');
-  vertical-align: middle;
-}
-.license {
-  font-size: small;
-  text-align: right;
-}

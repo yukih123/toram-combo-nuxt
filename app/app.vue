@@ -90,7 +90,6 @@ useSeoMeta({
   </main>
 
   <footer>
-    <p><a class="tweet" :href="shareUrl" target="_blank" rel="noopener">Ｘでシェア</a></p>
-    <p class="license">Icon by <a href="https://www.deviantart.com/raindropmemory" target="_blank" rel="noopener">Raindropmemory</a></p>
+    <p><a :href="shareUrl" target="_blank" rel="noopener">Ｘでシェア</a></p>
   </footer>
 </template>
