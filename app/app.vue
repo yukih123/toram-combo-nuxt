@@ -3,6 +3,14 @@ import { InfoFilled, QuestionFilled } from '@element-plus/icons-vue'
 import { changelog } from '~/data/changelog'
 import { site } from '~/data/site'
 
+// 更新履歴は「...」を押すまで直近3件と最初の1件だけ表示する
+const RECENT_COUNT = 3
+const showsAllChangelog = ref(false)
+const visibleChangelog = computed(() => showsAllChangelog.value
+  ? changelog
+  : changelog.filter((_, index) => index < RECENT_COUNT || index === changelog.length - 1))
+const isChangelogOmitted = computed(() => visibleChangelog.value.length < changelog.length)
+
 const shareUrl = `https://twitter.com/intent/tweet?${new URLSearchParams({
   url: site.url,
   text: site.title,
@@ -69,7 +77,10 @@ useSeoMeta({
       <summary><ElIcon><InfoFilled /></ElIcon> 更新履歴</summary>
       <div class="details-content">
         <dl>
-          <template v-for="entry in changelog" :key="entry.date">
+          <template v-for="(entry, index) in visibleChangelog" :key="entry.date">
+            <dt v-if="isChangelogOmitted && index === RECENT_COUNT">
+              <button type="button" class="show-all" aria-label="更新履歴をすべて表示" @click="showsAllChangelog = true">...</button>
+            </dt>
             <dt>{{ entry.date }}</dt>
             <dd v-for="item in entry.items" :key="item">{{ item }}</dd>
           </template>
