@@ -400,7 +400,7 @@ const categories: { name: string, skills: SkillInput[] }[] = [
       { name: 'バックステップ', mp: 100 },
       { name: 'シエラム', mp: 300 },
 
-      { name: 'フューネヴィンデ', mp: 99999 },
+      { name: 'フューネヴィンデ', mp: 99999 }, // 全MPを消費するスキル。計算方法は調整中のため仮の値
       { name: 'ベノムスナッチ', mp: 200 },
 
       { name: 'シャドウウォーク', mp: 100 },
@@ -432,7 +432,7 @@ const categories: { name: string, skills: SkillInput[] }[] = [
   {
     name: 'ベアハンドスキル',
     skills: [
-      { name: '集気功', mp: 99999 },
+      { name: '集気功', mp: 99999 }, // 全MPを消費するスキル。計算方法は調整中のため仮の値
       { name: '獅子奮迅', mp: 100 },
       { name: '疾風怒涛', mp: 100 },
       { name: '回復気功', mp: 100 },
