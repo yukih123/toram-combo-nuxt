@@ -3,8 +3,8 @@ import type { EffectKey } from '~/data/effects'
 import { skillCategories } from '~/data/skills'
 import { calcMp, calcPoint, calcPowerChanges, isDuplicate, type ComboStep } from '~/utils/combo'
 
-const step = (mp: number, effect: EffectKey | null = null, halve_next = false, name = `MP ${mp}`): ComboStep => ({
-  skill: { name, mp, can_start: true, halve_next },
+const step = (mp: number, effect: EffectKey | null = null, halveNext = false, name = `MP ${mp}`, variant?: string): ComboStep => ({
+  skill: { name, variant, label: name, mp, canStart: true, halveNext },
   effect,
 })
 const blank: ComboStep = { skill: null, effect: null }
@@ -60,8 +60,8 @@ describe('calcPoint', () => {
 })
 
 describe('isDuplicate', () => {
-  it('括弧を除いた名前で比べ、起点は対象外', () => {
-    const steps = [step(100, null, false, 'A(片手剣)'), step(200, null, false, 'A(両手剣)'), blank]
+  it('variantが違っても同じスキルとみなし、起点は対象外', () => {
+    const steps = [step(100, null, false, 'A', '片手剣'), step(200, null, false, 'A', '両手剣'), blank]
     expect(steps.map((_, i) => isDuplicate(steps, i))).toEqual([false, true, false])
   })
   it('MP0のスキルは対象外', () => {
@@ -69,7 +69,7 @@ describe('isDuplicate', () => {
   })
 })
 
-it('スキル名は一意', () => {
-  const names = skillCategories.flatMap(c => c.skills.map(s => s.name))
-  expect(new Set(names).size).toBe(names.length)
+it('スキルの表示名は一意', () => {
+  const labels = skillCategories.flatMap(c => c.skills.map(s => s.label))
+  expect(new Set(labels).size).toBe(labels.length)
 })

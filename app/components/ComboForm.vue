@@ -17,7 +17,7 @@ const { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow } = use
       <div class="row">
         <ElSelect
           v-model="row.skill"
-          value-key="name"
+          value-key="label"
           placeholder="スキルを選択"
           aria-label="スキル"
           :disabled="isFull && !row.skill"
@@ -30,10 +30,10 @@ const { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow } = use
           >
             <ElOption
               v-for="skill in category.skills"
-              :key="skill.name"
-              :label="`${skill.name} ${skill.mp}`"
+              :key="skill.label"
+              :label="`${skill.label} ${skill.mp}`"
               :value="skill"
-              :disabled="index === 0 && !skill.can_start"
+              :disabled="index === 0 && !skill.canStart"
             />
           </ElOptionGroup>
         </ElSelect>

@@ -20,7 +20,7 @@ npm run generate   # static site in .output/public
 
 ## Structure
 
-- `app/data/` — skills, effects, changelog and site info. Edit `skills.json` to add skills.
+- `app/data/` — skills, effects, changelog and site info. Edit `skills.ts` to add skills.
 - `app/utils/combo.ts` — MP / combo point / duplicate rules (pure functions)
 - `app/composables/useCombo.ts` — form state
 - `app/components/ComboForm.vue` — calculator UI

@@ -39,7 +39,7 @@ export function calcMp(steps: readonly ComboStep[]): number {
     if (effect === 'strike' && index === lastIndex) mp *= 2
 
     // 前が半減スキルなら半減(100単位で切り上げ)
-    if (prev?.skill?.halve_next) mp = Math.ceil(mp / 100 / 2) * 100
+    if (prev?.skill?.halveNext) mp = Math.ceil(mp / 100 / 2) * 100
 
     // 充填ならここでは消費せず、以降のスキルから差し引く
     if (effect === 'fill') {
@@ -122,13 +122,9 @@ export function calcPoint(steps: readonly ComboStep[]): number {
   }, -1)
 }
 
-/** 「(Lv10)」「(双剣)」などを除いたスキル名 */
-const baseName = (skill: Skill) => skill.name.replace(/\(.+\)/, '')
-
-/** 同じスキルが他の行で使われているか。起点とMP0のスキルは対象外。 */
+/** 同じスキル(variant違いを含む)が他の行で使われているか。起点とMP0のスキルは対象外。 */
 export function isDuplicate(steps: readonly ComboStep[], index: number): boolean {
   const skill = steps[index]?.skill
   if (index === 0 || !skill || skill.mp === 0) return false
-  const name = baseName(skill)
-  return steps.some((step, i) => i !== index && step.skill !== null && baseName(step.skill) === name)
+  return steps.some((step, i) => i !== index && step.skill?.name === skill.name)
 }
