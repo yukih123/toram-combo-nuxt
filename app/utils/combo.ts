@@ -1,0 +1,88 @@
+import type { EffectKey } from '~/data/effects'
+import type { Skill } from '~/data/skills'
+
+export interface ComboStep {
+  skill: Skill | null
+  effect: EffectKey | null
+}
+
+export const MAX_COMBO_POINT = 20
+
+/** コンボ全体の消費MP。スキル未選択の行があればその手前までを計算する。 */
+export function calcMp(steps: readonly ComboStep[]): number {
+  let lastIndex = steps.length - 1
+  if (lastIndex > 0 && !steps[lastIndex]?.skill) {
+    lastIndex--
+  }
+
+  let sum = 0
+  let filledMp = 0
+
+  for (const [index, { skill, effect }] of steps.entries()) {
+    if (!skill) break
+
+    // 〆なら消費なし。充填されたMPも消費されない
+    if (effect === 'cancel') {
+      filledMp = 0
+      continue
+    }
+    // 執念なら消費なし(全てHPでまかなう想定)
+    if (effect === 'obsess') continue
+
+    const prev = steps[index - 1]
+    let mp = skill.mp
+
+    // 前が反射(成功)なら-100
+    if (prev?.effect === 'reflexion_success') mp -= 100
+
+    // 強打で最後なら2倍
+    if (effect === 'strike' && index === lastIndex) mp *= 2
+
+    // 前が半減スキルなら半減(100単位で切り上げ)
+    if (prev?.skill?.halve_next) mp = Math.ceil(mp / 100 / 2) * 100
+
+    // 充填ならここでは消費せず、以降のスキルから差し引く
+    if (effect === 'fill') {
+      filledMp = mp
+      continue
+    }
+
+    // 連撃なら起点から数えて100ずつ減る
+    if (effect === 'continue') {
+      mp -= index * 100
+      if (mp < 0) continue
+    }
+
+    // 充填されたMPがあれば引く
+    if (filledMp > 0) {
+      const used = Math.min(filledMp, mp)
+      filledMp -= used
+      mp -= used
+    }
+
+    sum += mp
+  }
+
+  // 最後に充填が残っていたら加える
+  return sum + Math.max(filledMp, 0)
+}
+
+/** コンボポイント。起点は0、以降はスキルと特殊効果(なし以外)がそれぞれ1。 */
+export function calcPoint(steps: readonly ComboStep[]): number {
+  return steps.reduce((sum, { skill, effect }) => {
+    if (skill) sum++
+    if (effect && effect !== 'none') sum++
+    return Math.max(sum, 0)
+  }, -1)
+}
+
+/** 「(Lv10)」「(双剣)」などを除いたスキル名 */
+const baseName = (skill: Skill) => skill.name.replace(/\(.+\)/, '')
+
+/** 同じスキルが他の行で使われているか。起点とMP0のスキルは対象外。 */
+export function isDuplicate(steps: readonly ComboStep[], index: number): boolean {
+  const skill = steps[index]?.skill
+  if (index === 0 || !skill || skill.mp === 0) return false
+  const name = baseName(skill)
+  return steps.some((step, i) => i !== index && step.skill !== null && baseName(step.skill) === name)
+}

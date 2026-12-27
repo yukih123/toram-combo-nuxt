@@ -1,0 +1,17 @@
+export const effects = {
+  none: 'なし',
+  continue: '連撃',
+  mind: '心眼',
+  fill: '充填',
+  quick: '迅速',
+  strike: '強打',
+  obsess: '執念',
+  invincible: '無敵',
+  bloodsuck: '吸血',
+  tough: '強靭',
+  reflexion_success: '反射(成功)',
+  reflexion: '反射(失敗)',
+  cancel: '〆',
+} as const
+
+export type EffectKey = keyof typeof effects

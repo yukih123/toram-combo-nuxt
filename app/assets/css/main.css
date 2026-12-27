@@ -1,0 +1,175 @@
+@font-face {
+  font-family: 'GenEi LateMin';
+  src: url('/fonts/GenEiLateMin_min.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --color-bg: #1a2940;
+  --color-text: #cecdcb;
+  --color-link: #fff;
+  --color-form-bg: #ca7;
+  --color-form-text: #420;
+  --color-danger: #a00;
+}
+
+body, h1, p, ul {
+  margin: 0;
+}
+a {
+  color: var(--color-link);
+}
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'GenEi LateMin';
+  line-height: 1.2;
+}
+main, footer {
+  margin: 20px 0;
+  padding: 0 10px;
+}
+header {
+  padding: 0 10px;
+  background:
+    linear-gradient(0deg, var(--color-bg), transparent 10px),
+    no-repeat center / cover url('/images/bg.jpg');
+
+  @media screen and (min-width: 480px) {
+    background:
+      linear-gradient(0deg, var(--color-bg), transparent 10px),
+      no-repeat bottom center / 100% url('/images/bg_large.jpg');
+  }
+}
+h1 {
+  padding: 20px 10px 25px;
+  color: #fff;
+  font-size: 1.5em;
+  text-align: center;
+  text-shadow:
+    0 0 10px #0df,
+    0 0 10px #0df,
+    0 0 10px #fff,
+    0 0 20px #099,
+    0 0 30px #099,
+    0 0 40px #099,
+    0 0 50px #099,
+    0 0 60px #099;
+
+  &::before, &::after {
+    content: '▲';
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    font-size: medium;
+    text-align: right;
+    text-shadow:
+      0 0 10px #0df,
+      0 0 10px #0df,
+      0 0 10px #fff,
+      0 0 10px #fff,
+      0 0 10px #fff,
+      0 0 20px #099,
+      0 0 30px #099,
+      0 0 30px #099;
+  }
+  &::before {
+    margin-right: 10px;
+    transform: rotate(-90deg) scale(0.5, 1) translate(0, 2px);
+  }
+  &::after {
+    margin-left: 10px;
+    transform: rotate(90deg) scale(0.5, 1) translate(0, 2px);
+  }
+}
+
+.tip, details {
+  border: 5px solid;
+  border-image: url('/images/frame1.png') 25 / 15px stretch;
+}
+.tip {
+  margin: 10px calc(50% - 10em) 20px;
+  padding: 5px 10px;
+  text-align: center;
+
+  /* 画面幅が20文字より小さければ幅100%にする */
+  @media screen and (max-width: 20em) {
+    margin-inline: 0;
+  }
+}
+
+details {
+  margin-top: 10px;
+  padding: 0 10px;
+  font-size: 95%;
+  line-height: 1.5;
+
+  ul {
+    padding-left: 20px;
+  }
+  li, p {
+    margin-bottom: 0.5em;
+  }
+  &[open] .details-content {
+    animation: open 0.5s linear;
+  }
+  &[open] summary {
+    margin-bottom: 0.3em;
+  }
+  &[open] summary::after {
+    transform: rotate(135deg);
+  }
+}
+@keyframes open {
+  from {
+    max-height: 0;
+    overflow: hidden;
+  }
+  to {
+    max-height: 100vh;
+    overflow: auto;
+  }
+}
+summary {
+  display: flex;
+  align-items: center;
+  padding: 5px 0;
+  outline: none;
+  font-size: medium;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+  &:focus-visible {
+    outline: 1px solid;
+  }
+  &::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin: 0 12px 0 auto;
+    border: solid;
+    border-width: 1px 1px 0 0;
+    transform: rotate(45deg);
+    transition: transform 0.3s;
+  }
+  .el-icon {
+    margin-right: 5px;
+  }
+}
+
+.tweet::before {
+  content: '';
+  position: relative;
+  top: -2px;
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  background: no-repeat center / cover url('/images/angel_wing.png');
+  vertical-align: middle;
+}
+.license {
+  font-size: small;
+  text-align: right;
+}
