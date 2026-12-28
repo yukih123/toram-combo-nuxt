@@ -29,6 +29,8 @@ describe('calcMp', () => {
     ['〆は消費なし', [step(100), step(500, 'cancel')], 100],
     ['執念は消費なし', [step(100), step(500, 'obsess')], 100],
     ['反射(成功)の次は-100', [step(100), step(200, 'reflexion_success'), step(300)], 500],
+    ['反射(成功)の次がMP0でも負にならない', [step(100), step(200, 'reflexion_success'), step(0)], 300],
+    ['反射(成功)の次がMP0でも充填の残りは増えない', [step(100), step(300, 'fill'), step(100, 'reflexion_success'), step(0)], 300],
     ['強打は最後だけ2倍', [step(100), step(200, 'strike'), blank], 500],
     ['強打は途中なら等倍', [step(100), step(200, 'strike'), step(300)], 600],
     ['半減は100単位で切り上げ', [step(100, null, true), step(300)], 300],
@@ -109,6 +111,14 @@ describe('isDuplicate', () => {
   })
   it('MP0のスキルは対象外', () => {
     expect(isDuplicate([step(0), step(0)], 1)).toBe(false)
+  })
+  it('MP0でも、variant違いの同じスキルとは重複とみなす', () => {
+    const base = step(400, null, false, 'A')
+    const shot = step(0, null, false, 'A', '発射')
+    const check = (steps: ComboStep[]) => steps.map((_, i) => isDuplicate(steps, i))
+    expect(check([base, shot])).toEqual([false, true])
+    expect(check([step(100), base, shot])).toEqual([false, true, true])
+    expect(check([step(100), shot, shot])).toEqual([false, false, false])
   })
 })
 

@@ -38,8 +38,8 @@ export function calcMp(steps: readonly ComboStep[]): number {
     const prev = steps[index - 1]
     let mp = skill.mp
 
-    // 前が反射(成功)なら-100
-    if (prev?.effect === 'reflexion_success') mp -= 100
+    // 前が反射(成功)なら-100(0未満にはならない)
+    if (prev?.effect === 'reflexion_success') mp = Math.max(mp - 100, 0)
 
     // 強打で最後なら2倍
     if (effect === 'strike' && index === lastIndex) mp *= 2
@@ -134,9 +134,16 @@ export function exceedsMaxPoint(steps: readonly ComboStep[], index: number, effe
   return calcPoint(takeUntilCancel(changed)) > MAX_COMBO_POINT
 }
 
-/** 同じスキル(variant違いを含む)が他の行で使われているか。起点とMP0のスキルは対象外。 */
+/**
+ * 同じスキル(variant違いを含む)が他の行で使われているか。起点は対象外。
+ * MP0のスキルは繰り返し使えるが、variant違いとは併用できない。
+ */
 export function isDuplicate(steps: readonly ComboStep[], index: number): boolean {
   const skill = steps[index]?.skill
-  if (index === 0 || !skill || skill.mp === 0) return false
-  return steps.some((step, i) => i !== index && step.skill?.name === skill.name)
+  if (index === 0 || !skill) return false
+  return steps.some((step, i) =>
+    i !== index
+    && step.skill?.name === skill.name
+    && (skill.mp !== 0 || step.skill.variant !== skill.variant),
+  )
 }
