@@ -147,3 +147,8 @@ export function isDuplicate(steps: readonly ComboStep[], index: number): boolean
     && (skill.mp !== 0 || step.skill.variant !== skill.variant),
   )
 }
+
+/** 起点に使えないスキルが起点になっているか。起点の行を削除して次の行が繰り上がると起こる。 */
+export function isInvalidStart(steps: readonly ComboStep[], index: number): boolean {
+  return index === 0 && steps[0]?.skill?.canStart === false
+}

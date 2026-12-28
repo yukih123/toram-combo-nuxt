@@ -22,12 +22,13 @@ const { rows, mp, powerChanges, point, isFull, isEffectDisabled, ensureBlankRow,
         />
 
         <span v-if="index === 0" class="first-effect">なし</span>
+        <!-- 特殊効果だけ選んで上限になった行は、特殊効果を選び直せるようにする -->
         <ElSelect
           v-else
           v-model="row.effect"
           placeholder="特殊効果を選択"
           aria-label="特殊効果"
-          :disabled="isFull && !row.skill"
+          :disabled="isFull && !row.skill && (row.effect ?? 'none') === 'none'"
         >
           <ElOption
             v-for="(label, key) in effects"
@@ -50,6 +51,9 @@ const { rows, mp, powerChanges, point, isFull, isEffectDisabled, ensureBlankRow,
       </div>
       <p v-if="powerChanges[index]" class="power" :class="powerChanges[index] > 0 ? 'power-up' : 'power-down'">
         威力 <span class="point">{{ powerChanges[index] > 0 ? `+${powerChanges[index]}%` : `${powerChanges[index]}%` }}</span>
+      </p>
+      <p v-if="isInvalidStart(rows, index)" class="error">
+        <ElIcon><CircleCloseFilled /></ElIcon> 起点には使えません
       </p>
       <p v-if="isDuplicate(rows, index)" class="error">
         <ElIcon><CircleCloseFilled /></ElIcon> 既に使われています
