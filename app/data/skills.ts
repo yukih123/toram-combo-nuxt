@@ -14,6 +14,8 @@ export interface Skill extends SkillInput {
   label: string
   canStart: boolean
   halveNext: boolean
+  /** 同じコンボで何度でも使えるか(重複とみなさない) */
+  repeatable: boolean
 }
 
 export interface SkillCategory {
@@ -21,7 +23,14 @@ export interface SkillCategory {
   skills: Skill[]
 }
 
-const categories: { name: string, skills: SkillInput[] }[] = [
+interface CategoryInput {
+  name: string
+  /** 属するスキルを同じコンボで何度でも使えるか(省略時はfalse) */
+  repeatable?: boolean
+  skills: SkillInput[]
+}
+
+const categories: CategoryInput[] = [
   {
     name: 'ブレードスキル',
     skills: [
@@ -511,6 +520,7 @@ const categories: { name: string, skills: SkillInput[] }[] = [
   },
   {
     name: '調整用',
+    repeatable: true,
     skills: [
       { name: 'MP 0', mp: 0 },
       { name: 'MP 100', mp: 100 },
@@ -537,11 +547,12 @@ const categories: { name: string, skills: SkillInput[] }[] = [
   },
 ]
 
-export const skillCategories: SkillCategory[] = categories.map(({ name, skills }) => ({
+export const skillCategories: SkillCategory[] = categories.map(({ name, repeatable = false, skills }) => ({
   name,
   skills: skills.map(skill => ({
     canStart: true,
     halveNext: false,
+    repeatable,
     ...skill,
     label: skill.variant ? `${skill.name}(${skill.variant})` : skill.name,
   })),

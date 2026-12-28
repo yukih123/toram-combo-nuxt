@@ -136,11 +136,11 @@ export function exceedsMaxPoint(steps: readonly ComboStep[], index: number, effe
 
 /**
  * 同じスキル(variant違いを含む)が他の行で使われているか。起点は対象外。
- * MP0のスキルは繰り返し使えるが、variant違いとは併用できない。
+ * MP0のスキルは繰り返し使えるが、variant違いとは併用できない。調整用スキルは常に対象外。
  */
 export function isDuplicate(steps: readonly ComboStep[], index: number): boolean {
   const skill = steps[index]?.skill
-  if (index === 0 || !skill) return false
+  if (index === 0 || !skill || skill.repeatable) return false
   return steps.some((step, i) =>
     i !== index
     && step.skill?.name === skill.name

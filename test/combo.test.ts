@@ -4,7 +4,7 @@ import { skillCategories } from '~/data/skills'
 import { calcMp, calcPoint, calcPowerChanges, exceedsMaxPoint, isDuplicate, isInvalidStart, takeUntilCancel, type ComboStep } from '~/utils/combo'
 
 const step = (mp: number, effect: EffectKey | null = null, halveNext = false, name = `MP ${mp}`, variant?: string): ComboStep => ({
-  skill: { name, variant, label: name, mp, canStart: true, halveNext },
+  skill: { name, variant, label: name, mp, canStart: true, halveNext, repeatable: false },
   effect,
 })
 const blank: ComboStep = { skill: null, effect: null }
@@ -120,6 +120,18 @@ describe('isDuplicate', () => {
     expect(check([step(100), base, shot])).toEqual([false, true, true])
     expect(check([step(100), shot, shot])).toEqual([false, false, false])
   })
+  it('調整用スキルは何度使っても対象外', () => {
+    const adjusters = skillCategories.find(({ name }) => name === '調整用')!.skills
+    for (const skill of adjusters) {
+      const steps = [step(100), { skill, effect: null }, { skill, effect: null }]
+      expect(steps.map((_, i) => isDuplicate(steps, i))).toEqual([false, false, false])
+    }
+  })
+  it('調整用以外のスキルは、2回使うと重複とみなす', () => {
+    const skill = skillCategories[0]!.skills[0]!
+    const steps = [step(100), { skill, effect: null }, { skill, effect: null }]
+    expect(steps.map((_, i) => isDuplicate(steps, i))).toEqual([false, true, true])
+  })
 })
 
 it('スキルの表示名は一意', () => {
@@ -130,7 +142,7 @@ it('スキルの表示名は一意', () => {
 describe('isInvalidStart', () => {
   const smash = step(100)
   const gladiate: ComboStep = {
-    skill: { name: 'グラディエイト', label: 'グラディエイト', mp: 0, canStart: false, halveNext: true },
+    skill: { name: 'グラディエイト', label: 'グラディエイト', mp: 0, canStart: false, halveNext: true, repeatable: false },
     effect: null,
   }
   it('起点に使えないスキルは起点の行だけ対象', () => {
