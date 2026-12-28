@@ -52,6 +52,9 @@ const { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow, clearR
       <p v-if="powerChanges[index]" class="power" :class="powerChanges[index] > 0 ? 'power-up' : 'power-down'">
         威力 <span class="point">{{ powerChanges[index] > 0 ? `+${powerChanges[index]}%` : `${powerChanges[index]}%` }}</span>
       </p>
+      <p v-if="isInvalidStart(rows, index)" class="error">
+        <ElIcon><CircleCloseFilled /></ElIcon> 起点には使えません
+      </p>
       <p v-if="isDuplicate(rows, index)" class="error">
         <ElIcon><CircleCloseFilled /></ElIcon> 既に使われています
       </p>
