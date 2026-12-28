@@ -141,4 +141,8 @@ describe('isInvalidStart', () => {
     expect(isInvalidStart([smash, gladiate], 0)).toBe(false)
     expect(isInvalidStart([blank], 0)).toBe(false)
   })
+  it('消費MPが0のスキルは、調整用も含めて起点に使えない', () => {
+    const startable = skillCategories.flatMap(c => c.skills).filter(s => s.mp === 0 && s.canStart)
+    expect(startable.map(s => s.label)).toEqual([])
+  })
 })
