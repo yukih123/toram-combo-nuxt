@@ -38,8 +38,8 @@ export function calcMp(steps: readonly ComboStep[]): number {
     const prev = steps[index - 1]
     let mp = skill.mp
 
-    // 前が反射(成功)なら-100
-    if (prev?.effect === 'reflexion_success') mp -= 100
+    // 前が反射(成功)なら-100(0未満にはならない)
+    if (prev?.effect === 'reflexion_success') mp = Math.max(mp - 100, 0)
 
     // 強打で最後なら2倍
     if (effect === 'strike' && index === lastIndex) mp *= 2
