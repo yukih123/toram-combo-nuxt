@@ -7,6 +7,8 @@ export interface ComboStep {
 }
 
 export const MAX_COMBO_POINT = 20
+/** ゲームの最大MP。全MPを消費するスキルの計算に使う */
+export const MAX_MP = 2000
 
 /** コンボは〆で終わるので、最初の〆までを取り出す。〆がなければ全て。 */
 export function takeUntilCancel<T extends ComboStep>(steps: readonly T[]): T[] {
@@ -36,20 +38,23 @@ export function calcMp(steps: readonly ComboStep[]): number {
     if (effect === 'obsess') continue
 
     const prev = steps[index - 1]
-    let mp = skill.mp
+    const consumesAll = skill.mp === 'all'
+    // 全MPを消費するスキルは、その時点の残りMPを元に軽減などを計算する
+    let mp = skill.mp === 'all' ? Math.max(MAX_MP - sum, 0) : skill.mp
 
     // 前が反射(成功)なら-100(0未満にはならない)
     if (prev?.effect === 'reflexion_success') mp = Math.max(mp - 100, 0)
 
-    // 強打で最後なら2倍
-    if (effect === 'strike' && index === lastIndex) mp *= 2
+    // 強打で最後なら2倍。全MPを消費するスキルは、強打だと後ろに次のスキルが必要なので2倍にしない
+    if (effect === 'strike' && index === lastIndex && !consumesAll) mp *= 2
 
     // 前が半減スキルなら半減(100単位で切り上げ)
     if (prev?.skill?.halveNext) mp = Math.ceil(mp / 100 / 2) * 100
 
     // 充填ならここでは消費せず、以降のスキルから差し引く
+    // 全MPを消費するスキルの充填は、MP0として扱われる
     if (effect === 'fill') {
-      filledMp = mp
+      filledMp = consumesAll ? 0 : mp
       continue
     }
 
@@ -151,4 +156,10 @@ export function isDuplicate(steps: readonly ComboStep[], index: number): boolean
 /** 起点に使えないスキルが起点になっているか。起点の行を削除して次の行が繰り上がると起こる。 */
 export function isInvalidStart(steps: readonly ComboStep[], index: number): boolean {
   return index === 0 && steps[0]?.skill?.canStart === false
+}
+
+/** 強打を付けた全MPを消費するスキルで終わっているか。ゲームでは、後ろに次のスキルがないとこの組み合わせにできない。 */
+export function isInvalidEnd(steps: readonly ComboStep[], index: number): boolean {
+  const step = steps[index]
+  return step?.skill?.mp === 'all' && step.effect === 'strike' && !steps[index + 1]?.skill
 }

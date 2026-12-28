@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { EffectKey } from '~/data/effects'
 import { skillCategories } from '~/data/skills'
-import { calcMp, calcPoint, calcPowerChanges, exceedsMaxPoint, isDuplicate, isInvalidStart, takeUntilCancel, type ComboStep } from '~/utils/combo'
+import { calcMp, calcPoint, calcPowerChanges, exceedsMaxPoint, isDuplicate, isInvalidEnd, isInvalidStart, takeUntilCancel, type ComboStep } from '~/utils/combo'
 
-const step = (mp: number, effect: EffectKey | null = null, halveNext = false, name = `MP ${mp}`, variant?: string): ComboStep => ({
+const step = (mp: number | 'all', effect: EffectKey | null = null, halveNext = false, name = `MP ${mp}`, variant?: string): ComboStep => ({
   skill: { name, variant, label: name, mp, canStart: true, halveNext, repeatable: false },
   effect,
 })
@@ -36,6 +36,18 @@ describe('calcMp', () => {
     ['半減は100単位で切り上げ', [step(100, null, true), step(300)], 300],
     ['充填は次から引く', [step(100), step(200, 'fill'), step(500)], 400],
     ['余った充填は最後に加える', [step(100), step(500, 'fill'), step(200)], 400],
+    ['全MP消費は残りMPを使い切る', [step(300), step('all'), blank], 2000],
+    ['全MP消費が起点なら最大MP', [step('all')], 2000],
+    ['全MP消費の連撃は残りMPから減る', [step(100), step('all', 'continue')], 1900],
+    ['全MP消費の前が半減なら残りMPの半分', [step(100, null, true), step('all')], 1100],
+    ['全MP消費の前が反射(成功)なら-100', [step(100), step(200, 'reflexion_success'), step('all')], 1900],
+    ['全MP消費は前の充填が引かれる', [step(100), step(800, 'fill'), step('all', 'continue')], 1000],
+    ['全MP消費の充填はMP0扱い', [step(100), step('all', 'fill'), step(300)], 400],
+    ['全MP消費の強打は最後でも2倍にならない', [step(100), step('all', 'strike'), blank], 2000],
+    ['全MP消費の前が半減なら、最後の強打でも残りMPの半分', [step(100, null, true), step('all', 'strike')], 1100],
+    ['全MP消費の執念は消費なし', [step(100), step('all', 'obsess')], 100],
+    ['全MP消費の〆は消費なし', [step(100), step('all', 'cancel')], 100],
+    ['MPを使い切った後の全MP消費は0', [step(100), step('all'), step('all')], 2000],
     ['充填は〆で消える', [step(100), step(500, 'fill'), step(200, 'cancel')], 100],
   ])('%s', (_, steps, expected) => {
     expect(calcMp(steps)).toBe(expected)
@@ -156,5 +168,23 @@ describe('isInvalidStart', () => {
   it('消費MPが0のスキルは、調整用も含めて起点に使えない', () => {
     const startable = skillCategories.flatMap(c => c.skills).filter(s => s.mp === 0 && s.canStart)
     expect(startable.map(s => s.label)).toEqual([])
+  })
+})
+
+describe('isInvalidEnd', () => {
+  const strike = step('all', 'strike')
+  it('全MP消費の強打が最後なら対象。空の入力行は次のスキルに数えない', () => {
+    expect(isInvalidEnd([step(100), strike], 1)).toBe(true)
+    expect(isInvalidEnd([step(100), strike, blank], 1)).toBe(true)
+    expect(isInvalidEnd([step(100), strike, { skill: null, effect: 'mind' }], 1)).toBe(true)
+  })
+  it('後ろにスキルがあれば対象外', () => {
+    expect(isInvalidEnd([step(100), strike, step(100), blank], 1)).toBe(false)
+    expect(isInvalidEnd([step(100), strike, step(100, 'cancel')], 1)).toBe(false)
+  })
+  it('強打以外の全MP消費と、ほかのスキルの強打は対象外', () => {
+    expect(isInvalidEnd([step(100), step('all')], 1)).toBe(false)
+    expect(isInvalidEnd([step(100), step('all', 'fill')], 1)).toBe(false)
+    expect(isInvalidEnd([step(100), step(200, 'strike')], 1)).toBe(false)
   })
 })

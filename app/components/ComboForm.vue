@@ -55,6 +55,9 @@ const { rows, mp, powerChanges, point, isFull, isEffectDisabled, ensureBlankRow,
       <p v-if="isInvalidStart(rows, index)" class="error">
         <ElIcon><CircleCloseFilled /></ElIcon> 起点には使えません
       </p>
+      <p v-if="isInvalidEnd(rows, index)" class="error">
+        <ElIcon><CircleCloseFilled /></ElIcon> 強打では終われません
+      </p>
       <p v-if="isDuplicate(rows, index)" class="error">
         <ElIcon><CircleCloseFilled /></ElIcon> 既に使われています
       </p>
