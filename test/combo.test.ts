@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { EffectKey } from '~/data/effects'
 import { skillCategories } from '~/data/skills'
-import { calcMp, calcPoint, calcPowerChanges, exceedsMaxPoint, isDuplicate, isInvalidStart, takeUntilCancel, type ComboStep } from '~/utils/combo'
+import { calcMp, calcPoint, calcPowerChanges, exceedsMaxPoint, isDuplicate, isInvalidEnd, isInvalidStart, takeUntilCancel, type ComboStep } from '~/utils/combo'
 
 const step = (mp: number | 'all', effect: EffectKey | null = null, halveNext = false, name = `MP ${mp}`, variant?: string): ComboStep => ({
   skill: { name, variant, label: name, mp, canStart: true, halveNext, repeatable: false },
@@ -168,5 +168,23 @@ describe('isInvalidStart', () => {
   it('消費MPが0のスキルは、調整用も含めて起点に使えない', () => {
     const startable = skillCategories.flatMap(c => c.skills).filter(s => s.mp === 0 && s.canStart)
     expect(startable.map(s => s.label)).toEqual([])
+  })
+})
+
+describe('isInvalidEnd', () => {
+  const strike = step('all', 'strike')
+  it('全MP消費の強打が最後なら対象。空の入力行は次のスキルに数えない', () => {
+    expect(isInvalidEnd([step(100), strike], 1)).toBe(true)
+    expect(isInvalidEnd([step(100), strike, blank], 1)).toBe(true)
+    expect(isInvalidEnd([step(100), strike, { skill: null, effect: 'mind' }], 1)).toBe(true)
+  })
+  it('後ろにスキルがあれば対象外', () => {
+    expect(isInvalidEnd([step(100), strike, step(100), blank], 1)).toBe(false)
+    expect(isInvalidEnd([step(100), strike, step(100, 'cancel')], 1)).toBe(false)
+  })
+  it('強打以外の全MP消費と、ほかのスキルの強打は対象外', () => {
+    expect(isInvalidEnd([step(100), step('all')], 1)).toBe(false)
+    expect(isInvalidEnd([step(100), step('all', 'fill')], 1)).toBe(false)
+    expect(isInvalidEnd([step(100), step(200, 'strike')], 1)).toBe(false)
   })
 })

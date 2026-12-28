@@ -157,3 +157,9 @@ export function isDuplicate(steps: readonly ComboStep[], index: number): boolean
 export function isInvalidStart(steps: readonly ComboStep[], index: number): boolean {
   return index === 0 && steps[0]?.skill?.canStart === false
 }
+
+/** 強打を付けた全MPを消費するスキルで終わっているか。ゲームでは、後ろに次のスキルがないとこの組み合わせにできない。 */
+export function isInvalidEnd(steps: readonly ComboStep[], index: number): boolean {
+  const step = steps[index]
+  return step?.skill?.mp === 'all' && step.effect === 'strike' && !steps[index + 1]?.skill
+}
