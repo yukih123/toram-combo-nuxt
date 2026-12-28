@@ -1,5 +1,11 @@
 export const changelog: { date: string, items: string[] }[] = [
   {
+    date: '2026/12/28',
+    items: [
+      '全MPを消費するスキルの計算に対応しました。',
+    ],
+  },
+  {
     date: '2026/12/27',
     items: [
       '特殊効果による威力の増減を表示するようにしました。',

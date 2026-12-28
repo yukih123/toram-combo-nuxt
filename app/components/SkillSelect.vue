@@ -24,6 +24,8 @@ const filteredCategories = computed(() => {
     .filter(({ skills }) => skills.length > 0)
 })
 
+const displayName = ({ label, mp }: Skill) => `${label} ${mp === 'all' ? '全MP' : mp}`
+
 // ElSelectは日本語の変換中に絞り込まないため、入力イベントから直接反映する
 function onInput(event: Event) {
   const { value } = event.target as HTMLInputElement
@@ -49,7 +51,7 @@ function onInput(event: Event) {
     >
       <!-- 選択中のスキルが絞り込みで外れても表示が変わらないようにする -->
       <template #label>
-        {{ skill?.label }} {{ skill?.mp }}
+        {{ skill && displayName(skill) }}
       </template>
       <ElOptionGroup
         v-for="category in filteredCategories"
@@ -59,7 +61,7 @@ function onInput(event: Event) {
         <ElOption
           v-for="option in category.skills"
           :key="option.label"
-          :label="`${option.label} ${option.mp}`"
+          :label="displayName(option)"
           :value="option"
           :disabled="isFirst && !option.canStart"
         />

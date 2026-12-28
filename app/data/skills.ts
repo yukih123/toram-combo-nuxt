@@ -2,7 +2,8 @@ interface SkillInput {
   name: string
   /** 同じスキルでも武器やレベルで消費MPなどが変わる場合の区別 */
   variant?: string
-  mp: number
+  /** 消費MP。'all'は全MPを消費する */
+  mp: number | 'all'
   /** コンボの起点にできるか(省略時はtrue) */
   canStart?: boolean
   /** 次のスキルの消費MPを半減させるか(省略時はfalse) */
@@ -409,7 +410,7 @@ const categories: CategoryInput[] = [
       { name: 'バックステップ', mp: 100 },
       { name: 'シエラム', mp: 300 },
 
-      { name: 'フューネヴィンデ', mp: 99999 }, // 全MPを消費するスキル。計算方法は調整中のため仮の値
+      { name: 'フューネヴィンデ', mp: 'all' },
       { name: 'ベノムスナッチ', mp: 200 },
 
       { name: 'シャドウウォーク', mp: 100 },
@@ -441,7 +442,7 @@ const categories: CategoryInput[] = [
   {
     name: 'ベアハンドスキル',
     skills: [
-      { name: '集気功', mp: 99999 }, // 全MPを消費するスキル。計算方法は調整中のため仮の値
+      { name: '集気功', mp: 'all' },
       { name: '獅子奮迅', mp: 100 },
       { name: '疾風怒涛', mp: 100 },
       { name: '回復気功', mp: 100 },
