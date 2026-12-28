@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { EffectKey } from '~/data/effects'
 import { skillCategories } from '~/data/skills'
-import { calcMp, calcPoint, calcPowerChanges, isDuplicate, takeUntilCancel, type ComboStep } from '~/utils/combo'
+import { calcMp, calcPoint, calcPowerChanges, isDuplicate, isInvalidStart, takeUntilCancel, type ComboStep } from '~/utils/combo'
 
 const step = (mp: number, effect: EffectKey | null = null, halveNext = false, name = `MP ${mp}`, variant?: string): ComboStep => ({
   skill: { name, variant, label: name, mp, canStart: true, halveNext },
@@ -83,4 +83,20 @@ describe('isDuplicate', () => {
 it('スキルの表示名は一意', () => {
   const labels = skillCategories.flatMap(c => c.skills.map(s => s.label))
   expect(new Set(labels).size).toBe(labels.length)
+})
+
+describe('isInvalidStart', () => {
+  const smash = step(100)
+  const gladiate: ComboStep = {
+    skill: { name: 'グラディエイト', label: 'グラディエイト', mp: 0, canStart: false, halveNext: true },
+    effect: null,
+  }
+  it('起点に使えないスキルは起点の行だけ対象', () => {
+    expect(isInvalidStart([gladiate, smash], 0)).toBe(true)
+    expect(isInvalidStart([smash, gladiate], 1)).toBe(false)
+  })
+  it('起点に使えるスキルと未選択の行は対象外', () => {
+    expect(isInvalidStart([smash, gladiate], 0)).toBe(false)
+    expect(isInvalidStart([blank], 0)).toBe(false)
+  })
 })
