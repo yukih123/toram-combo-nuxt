@@ -15,6 +15,15 @@ export default defineNuxtConfig({
           crossorigin: '',
         },
       ],
+      // Googleタグマネージャー。Google AnalyticsのタグはGTMの管理画面で設定する
+      script: [
+        { src: 'https://www.googletagmanager.com/gtm.js?id=GTM-MGG782GR', async: true },
+        {
+          innerHTML: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+        },
+      ],
     },
   },
 })
