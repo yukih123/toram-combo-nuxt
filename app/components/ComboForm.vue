@@ -2,7 +2,7 @@
 import { CircleCloseFilled, DeleteFilled } from '@element-plus/icons-vue'
 import { effects } from '~/data/effects'
 
-const { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow, clearRows } = useCombo()
+const { rows, mp, powerChanges, point, isFull, isEffectDisabled, ensureBlankRow, deleteRow, clearRows } = useCombo()
 </script>
 
 <template>
@@ -34,7 +34,7 @@ const { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow, clearR
             :key="key"
             :label="label"
             :value="key"
-            :disabled="isFull && row.effect === null && key !== 'none'"
+            :disabled="isEffectDisabled(index, key)"
           />
         </ElSelect>
 

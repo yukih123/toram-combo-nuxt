@@ -128,6 +128,12 @@ export function calcPoint(steps: readonly ComboStep[]): number {
   }, -1)
 }
 
+/** その行の特殊効果を変えると、コンボポイントが上限を超えるか。〆をやめて元に戻る行も含めるため、stepsには全ての行を渡す。 */
+export function exceedsMaxPoint(steps: readonly ComboStep[], index: number, effect: EffectKey): boolean {
+  const changed = steps.map((step, i) => i === index ? { ...step, effect } : step)
+  return calcPoint(takeUntilCancel(changed)) > MAX_COMBO_POINT
+}
+
 /** 同じスキル(variant違いを含む)が他の行で使われているか。起点とMP0のスキルは対象外。 */
 export function isDuplicate(steps: readonly ComboStep[], index: number): boolean {
   const skill = steps[index]?.skill

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { EffectKey } from '~/data/effects'
 import { skillCategories } from '~/data/skills'
-import { calcMp, calcPoint, calcPowerChanges, isDuplicate, takeUntilCancel, type ComboStep } from '~/utils/combo'
+import { calcMp, calcPoint, calcPowerChanges, exceedsMaxPoint, isDuplicate, takeUntilCancel, type ComboStep } from '~/utils/combo'
 
 const step = (mp: number, effect: EffectKey | null = null, halveNext = false, name = `MP ${mp}`, variant?: string): ComboStep => ({
   skill: { name, variant, label: name, mp, canStart: true, halveNext },
@@ -67,6 +67,38 @@ describe('calcPoint', () => {
     expect(calcPoint([blank])).toBe(0)
     expect(calcPoint([step(100), blank])).toBe(0)
     expect(calcPoint([step(100), step(200, 'none'), step(300, 'fill')])).toBe(3)
+  })
+})
+
+describe('exceedsMaxPoint', () => {
+  // 起点 + 特殊効果つき9行(18) + なし2行(2) = 20
+  const full = [
+    step(100),
+    ...Array.from({ length: 9 }, () => step(100, 'mind')),
+    step(100, 'none'),
+    step(100, 'none'),
+    blank,
+  ]
+
+  it('上限のとき、「なし」の行に特殊効果は付けられない', () => {
+    expect(calcPoint(full)).toBe(20)
+    expect(exceedsMaxPoint(full, 11, 'continue')).toBe(true)
+    expect(exceedsMaxPoint(full, 11, 'cancel')).toBe(true)
+    expect(exceedsMaxPoint(full, 11, 'none')).toBe(false)
+  })
+  it('上限でも、特殊効果どうしの変更はできる', () => {
+    expect(exceedsMaxPoint(full, 1, 'continue')).toBe(false)
+  })
+  it('上限の手前なら特殊効果を付けられる', () => {
+    expect(exceedsMaxPoint(full.toSpliced(11, 1), 10, 'continue')).toBe(false)
+  })
+  it('途中の行を〆にすると以降の行が減るので選べる', () => {
+    expect(exceedsMaxPoint(full, 10, 'cancel')).toBe(false)
+  })
+  it('〆をやめて元に戻る行も数える', () => {
+    const canceled = full.with(10, step(100, 'cancel'))
+    expect(exceedsMaxPoint(canceled, 10, 'continue')).toBe(true)
+    expect(exceedsMaxPoint(canceled, 10, 'none')).toBe(false)
   })
 })
 
