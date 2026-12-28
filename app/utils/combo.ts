@@ -128,9 +128,16 @@ export function calcPoint(steps: readonly ComboStep[]): number {
   }, -1)
 }
 
-/** 同じスキル(variant違いを含む)が他の行で使われているか。起点とMP0のスキルは対象外。 */
+/**
+ * 同じスキル(variant違いを含む)が他の行で使われているか。起点は対象外。
+ * MP0のスキルは繰り返し使えるが、variant違いとは併用できない。
+ */
 export function isDuplicate(steps: readonly ComboStep[], index: number): boolean {
   const skill = steps[index]?.skill
-  if (index === 0 || !skill || skill.mp === 0) return false
-  return steps.some((step, i) => i !== index && step.skill?.name === skill.name)
+  if (index === 0 || !skill) return false
+  return steps.some((step, i) =>
+    i !== index
+    && step.skill?.name === skill.name
+    && (skill.mp !== 0 || step.skill.variant !== skill.variant),
+  )
 }
