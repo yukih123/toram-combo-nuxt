@@ -22,12 +22,13 @@ const { rows, mp, powerChanges, point, isFull, ensureBlankRow, deleteRow, clearR
         />
 
         <span v-if="index === 0" class="first-effect">なし</span>
+        <!-- 特殊効果だけ選んで上限になった行は、特殊効果を選び直せるようにする -->
         <ElSelect
           v-else
           v-model="row.effect"
           placeholder="特殊効果を選択"
           aria-label="特殊効果"
-          :disabled="isFull && !row.skill"
+          :disabled="isFull && !row.skill && (row.effect ?? 'none') === 'none'"
         >
           <ElOption
             v-for="(label, key) in effects"
