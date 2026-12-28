@@ -522,7 +522,7 @@ const categories: CategoryInput[] = [
     name: '調整用',
     repeatable: true,
     skills: [
-      { name: 'MP 0', mp: 0 },
+      { name: 'MP 0', mp: 0, canStart: false },
       { name: 'MP 100', mp: 100 },
       { name: 'MP 200', mp: 200 },
       { name: 'MP 300', mp: 300 },
