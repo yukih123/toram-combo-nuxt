@@ -163,7 +163,7 @@ const categories: CategoryInput[] = [
     skills: [
       { name: 'フラッシュスタブ', mp: 100 },
       { name: 'キャノンスピア', mp: 200 },
-      { name: 'デッドリースピア', mp: 100 },
+      { name: 'デッドリースピア', mp: 100, halveNext: true },
       { name: 'クイックオーラ', mp: 0, canStart: false },
 
       { name: 'ドラゴンテイル', mp: 300 },
@@ -328,7 +328,7 @@ const categories: CategoryInput[] = [
       { name: 'プロボーク', mp: 400 },
       { name: 'ナイトスタンス', mp: 100 },
 
-      { name: 'レイジソード', mp: 200 },
+      { name: 'レイジソード', mp: 200, halveNext: true },
       { name: 'ソニックスラスト', mp: 200 },
 
       { name: 'Pディフェンス', mp: 100 },
@@ -360,6 +360,7 @@ const categories: CategoryInput[] = [
       { name: 'ブランクトラップ', mp: 300 },
       { name: 'バーティカルエア', mp: 400 },
       { name: 'マルチプルハント', mp: 200 },
+      { name: 'マルチプルハント', variant: '短剣', mp: 200, halveNext: true },
 
       { name: 'フォーカス', mp: 600 },
       { name: 'カムフラージュ', mp: 400 },
