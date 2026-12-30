@@ -78,15 +78,18 @@ const categories: CategoryInput[] = [
 
       { name: 'アローレイン', mp: 300 },
       { name: 'パライズショット', mp: 300 },
+      { name: 'ハンティング・ワン', mp: 100 },
 
       { name: 'デストルクショット', mp: 200 },
       { name: 'スナイピング', mp: 400 },
       { name: 'スモークダスト', mp: 500 },
+      { name: 'ペネトレイター', mp: 600 },
 
       { name: 'クロスファイア', mp: 400 },
       { name: 'クロスファイア', variant: '発射', mp: 0, canStart: false },
       { name: 'アームブレイク', mp: 700 },
       { name: 'デコイシューター', mp: 400 },
+      { name: 'クイックローダー', mp: 400 },
 
       { name: 'ツインストーム', mp: 0, canStart: false },
       { name: 'コンクェスター', mp: 1200 },
@@ -117,6 +120,7 @@ const categories: CategoryInput[] = [
       { name: 'マキシマイザー', mp: 300 },
 
       { name: 'クロノスシフト', mp: 200 },
+      { name: '術式/レイザー', mp: 200 },
       { name: '術式/マジックカノン', mp: 700 },
       { name: '術式/フォール', mp: 400 },
       { name: '術式結界', mp: 400 },
@@ -252,17 +256,25 @@ const categories: CategoryInput[] = [
     name: 'スプライトスキル',
     skills: [
       { name: 'オートデバイス', mp: 100 },
+      { name: 'イグニッション', mp: 100 },
 
       { name: 'カウンターフォース', mp: 300 },
+      { name: 'アルデドラク', mp: 300 },
 
       { name: 'クラインヒール', mp: 100 },
       { name: 'エンハンス', mp: 400 },
       { name: 'アストラルランス', mp: 500 },
+      { name: 'ファクティスアルム', mp: 600 },
 
       { name: 'リザレクション', mp: 2000 },
       { name: 'スタビリス', mp: 700 },
       { name: 'スプライトシールド', mp: 0, canStart: false },
       { name: 'マジックバルカン', mp: 0, canStart: false },
+      { name: 'スラッシュリーパー', mp: 400 },
+      { name: 'スラッシュリーパー', variant: '射出', mp: 100 },
+
+      { name: 'カタラボモス', mp: 600 },
+      { name: 'レーベングランツ', mp: 400 },
     ],
   },
   {
@@ -298,6 +310,9 @@ const categories: CategoryInput[] = [
       { name: 'ナイフコンバット', mp: 0, canStart: false },
 
       { name: 'フリンチナイフ', mp: 300 },
+
+      { name: 'クレイジーダガー', mp: 200 },
+      { name: 'ホイールバイト', mp: 400 },
     ],
   },
   {
@@ -389,15 +404,19 @@ const categories: CategoryInput[] = [
     skills: [
       { name: 'ブラッドバイト', mp: 100 },
       { name: 'サクリファイス', mp: 100 },
+      { name: '威圧の魔眼', mp: 100 },
 
       { name: 'ダークスティンガー', mp: 200 },
       { name: 'デーモンクロウ', mp: 400 },
+      { name: '魅了の魔眼', mp: 300 },
 
       { name: 'レッドティアー', mp: 300 },
       { name: 'リグレット', mp: 200 },
+      { name: '黒炎の魔眼', mp: 100 },
 
       { name: 'ソウルハント', mp: 400 },
       { name: 'エターナルナイトメア', mp: 300 },
+      { name: '混沌の魔眼', mp: 500 },
     ],
   },
   {
@@ -451,6 +470,19 @@ const categories: CategoryInput[] = [
     ],
   },
   {
+    name: 'ニンジャスキル',
+    skills: [
+      { name: 'クナイ投げ', mp: 300 },
+      { name: '風魔手裏剣', mp: 500 },
+      { name: '火遁の術', mp: 600 },
+      { name: '雷遁の術', mp: 600 },
+      { name: '水遁の術', mp: 700 },
+      { name: '土遁の術', mp: 600 },
+      { name: '風遁の術', mp: 500 },
+      { name: '分身の術', mp: 600 },
+    ],
+  },
+  {
     name: 'パルチザンスキル',
     skills: [
       { name: 'Lブーメラン', mp: 200 },
@@ -462,6 +494,36 @@ const categories: CategoryInput[] = [
 
       { name: 'LブーメランⅢ', mp: 400 },
       { name: 'Nドラゴントゥース', mp: 500 },
+    ],
+  },
+  {
+    name: 'ネクロマンサースキル',
+    skills: [
+      { name: 'グレイヴディガー', mp: 100 },
+      { name: 'トゥーム', mp: 300 },
+      { name: 'ファントムミサイル', mp: 500 },
+
+      { name: 'ブラッドスティール', mp: 400 },
+      { name: 'サモンスケルトン', mp: 0, canStart: false },
+      { name: 'スカルシェイカー', mp: 200 },
+
+      { name: 'ソウルストリーム', mp: 900 },
+      { name: 'デンジャーシェイク', mp: 100 },
+    ],
+  },
+  {
+    name: 'ファランクススキル',
+    skills: [
+      { name: 'シールドランサー', mp: 300 },
+
+      { name: 'ガードピアース', mp: 200 },
+      { name: 'アサルトランス', mp: 100 },
+      { name: 'ドラゴンリープ', mp: 0, canStart: false },
+      { name: 'ランパート', mp: 500 },
+
+      { name: 'リボルバーシールド', mp: 300 },
+      { name: 'パワードチャージ', mp: 500 },
+      { name: 'ファトゥム', mp: 0, canStart: false },
     ],
   },
   {
@@ -506,6 +568,7 @@ const categories: CategoryInput[] = [
       { name: '生命の歌', mp: 100 },
 
       { name: '夢幻の歌', mp: 100 },
+      { name: 'ビートブラスト', mp: 0, canStart: false },
       { name: 'アドリブ', mp: 100 },
 
       { name: '熱情の歌', mp: 300 },
@@ -513,10 +576,30 @@ const categories: CategoryInput[] = [
     ],
   },
   {
+    name: 'ゴーレムスキル',
+    skills: [
+      { name: 'コールゴーレム', mp: 500 },
+      { name: '魔導グレネード', mp: 100 },
+
+      { name: '凍結グレネード', mp: 200 },
+      { name: 'バリアスクリーン', mp: 300 },
+
+      { name: '閃光グレネード', mp: 300 },
+    ],
+  },
+  {
     name: 'テイマースキル',
     skills: [
       { name: 'ペットヒール', mp: 100 },
       { name: 'ペットチャージ', mp: 300 },
+    ],
+  },
+  {
+    name: 'ツリー外スキル',
+    skills: [
+      { name: '鉄パイプ', mp: 0, canStart: false },
+      { name: 'レトロボウガン', mp: 100 },
+      { name: 'マグナム', mp: 400 },
     ],
   },
   {
