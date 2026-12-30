@@ -54,6 +54,27 @@ describe('calcMp', () => {
   })
 })
 
+describe('calcMp(位置で消費MPが変わるスキル)', () => {
+  const skills = skillCategories.flatMap(({ skills }) => skills)
+  const find = (name: string, effect: EffectKey | null = null): ComboStep => ({ skill: skills.find(skill => skill.name === name)!, effect })
+  const aerial = (effect?: EffectKey) => find('エリアルスレイ', effect)
+  const horizontal = (effect?: EffectKey) => find('ホライゾナルカット', effect)
+
+  it.each<[string, ComboStep[], number]>([
+    ['エリアルスレイは起点なら300', [aerial(), step(100)], 400],
+    ['エリアルスレイは起点以外なら100', [step(100), aerial(), step(100)], 300],
+    ['エリアルスレイは最後でも100、強打なら2倍', [step(100), aerial('strike'), blank], 300],
+    ['ホライゾナルカットは起点なら300', [horizontal(), step(100)], 400],
+    ['ホライゾナルカットは起点だけでも300', [horizontal(), blank], 300],
+    ['ホライゾナルカットは途中なら600', [step(100), horizontal(), step(100), blank], 800],
+    ['ホライゾナルカットは最後なら0', [step(100), horizontal(), blank], 100],
+    ['ホライゾナルカットは最後なら強打でも0', [step(100), horizontal('strike'), blank], 100],
+    ['ホライゾナルカットは後ろに〆があれば最後ではない', [step(100), horizontal(), step(100, 'cancel')], 700],
+  ])('%s', (_, steps, expected) => {
+    expect(calcMp(steps)).toBe(expected)
+  })
+})
+
 describe('calcPowerChanges', () => {
   it.each<[string, (EffectKey | null)[], (number | null)[]]>([
     ['威力に関係しない効果は0', [null, 'none', 'mind', 'quick'], [0, 0, 0, 0]],
