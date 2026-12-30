@@ -1,5 +1,11 @@
 export const changelog: { date: string, items: string[] }[] = [
   {
+    date: '2026/12/30',
+    items: [
+      '未登録だったスキルを追加しました。',
+    ],
+  },
+  {
     date: '2026/12/28',
     items: [
       '全MPを消費するスキルの計算に対応しました。',
