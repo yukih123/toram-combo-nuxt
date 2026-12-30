@@ -400,7 +400,7 @@ const categories: CategoryInput[] = [
       { name: 'エンチャントソード', mp: 300 },
 
       { name: 'エンチャントバースト', mp: 100 },
-      { name: 'フロートダッシュ', mp: 300 },
+      { name: 'フロートダッシュ', mp: 300, halveNext: true },
 
       { name: 'デュアルブリンガー', mp: 400 },
       { name: 'ユニオンソード', mp: 500 },
