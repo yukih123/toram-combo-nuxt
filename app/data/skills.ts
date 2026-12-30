@@ -4,6 +4,12 @@ interface SkillInput {
   variant?: string
   /** 消費MP。'all'は全MPを消費する */
   mp: number | 'all'
+  /** コンボの起点で使うときの消費MP(省略時はmpと同じ) */
+  mpAtStart?: number
+  /** コンボの起点以外で使うときの消費MP(省略時はmpと同じ) */
+  mpAfterStart?: number
+  /** コンボの最後(起点を除く)で使うときの消費MP。mpAfterStartより優先する */
+  mpAtEnd?: number
   /** コンボの起点にできるか(省略時はtrue) */
   canStart?: boolean
   /** 次のスキルの消費MPを半減させるか(省略時はfalse) */
@@ -91,7 +97,7 @@ const categories: CategoryInput[] = [
       { name: 'デコイシューター', mp: 400 },
       { name: 'クイックローダー', mp: 400 },
 
-      { name: 'ツインストーム', mp: 0, canStart: false },
+      { name: 'ツインストーム', mp: 200, canStart: false },
       { name: 'コンクェスター', mp: 1200 },
       { name: '旋身番撃ち', mp: 300 },
       { name: 'パラボラキャノン', mp: 400 },
@@ -113,7 +119,7 @@ const categories: CategoryInput[] = [
       { name: '術式/イーゲル', mp: 300, halveNext: true },
       { name: '術式/インパクト', mp: 200, halveNext: true },
       { name: '術式/ストーム', mp: 400 },
-      { name: 'カダルエレクシオ', mp: 200 },
+      { name: 'カダルエレクシオ', mp: 200, halveNext: true },
 
       { name: '術式/フィナウ', mp: 1600 },
       { name: '術式/バースト', mp: 500 },
@@ -224,13 +230,13 @@ const categories: CategoryInput[] = [
       { name: 'シャイニングクロス', mp: 600 },
       { name: 'シュツルムリーパー', mp: 400 },
       { name: 'セイバーオーラ', mp: 900 },
-      { name: 'エリアルスレイ', mp: 300 },
+      { name: 'エリアルスレイ', mp: 300, mpAfterStart: 100 },
 
       { name: 'エアスライサー', mp: 100 },
-      { name: 'ルーナディザスター', mp: 200 },
+      { name: 'ルーナディザスター', mp: 400 },
       { name: 'ツインバスターブレード', mp: 300 },
       { name: 'アークセイバー', mp: 200 },
-      { name: 'ホライゾナルカット', mp: 600 },
+      { name: 'ホライゾナルカット', mp: 600, mpAtStart: 300, mpAtEnd: 0 },
       { name: 'ブレイドスティンガー', mp: 100 },
     ],
   },
@@ -368,7 +374,7 @@ const categories: CategoryInput[] = [
 
       { name: 'グロリア', mp: 100 },
       { name: 'ホーリーライト', mp: 200 },
-      { name: 'エクソシズム', mp: 200 },
+      { name: 'エクソシズム', mp: 200, halveNext: true },
 
       { name: 'エーテルコート', mp: 300 },
       { name: 'ホーリーバイブル', mp: 100 },
@@ -377,7 +383,7 @@ const categories: CategoryInput[] = [
       { name: 'プリエール', mp: 500 },
       { name: 'ネメシス', mp: 200 },
 
-      { name: 'ホーリーグレイス', mp: 500 },
+      { name: 'ホーリーグレイス', mp: 500, halveNext: true },
     ],
   },
   {
@@ -565,9 +571,9 @@ const categories: CategoryInput[] = [
     skills: [
       { name: '癒しの歌', mp: 100 },
       { name: '妖精の歌', mp: 100 },
-      { name: '生命の歌', mp: 100 },
+      { name: '生命の歌', mp: 200 },
 
-      { name: '夢幻の歌', mp: 100 },
+      { name: '夢幻の歌', mp: 200 },
       { name: 'ビートブラスト', mp: 0, canStart: false },
       { name: 'アドリブ', mp: 100 },
 

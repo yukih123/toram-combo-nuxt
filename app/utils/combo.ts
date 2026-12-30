@@ -16,6 +16,13 @@ export function takeUntilCancel<T extends ComboStep>(steps: readonly T[]): T[] {
   return index === -1 ? [...steps] : steps.slice(0, index + 1)
 }
 
+/** コンボ内の位置に応じた、軽減などを計算する前の消費MP */
+function getBaseMp(skill: Skill, isStart: boolean, isEnd: boolean): number | 'all' {
+  if (isStart) return skill.mpAtStart ?? skill.mp
+  if (isEnd && skill.mpAtEnd !== undefined) return skill.mpAtEnd
+  return skill.mpAfterStart ?? skill.mp
+}
+
 /** コンボ全体の消費MP。スキル未選択の行があればその手前までを計算する。 */
 export function calcMp(steps: readonly ComboStep[]): number {
   let lastIndex = steps.length - 1
@@ -38,9 +45,10 @@ export function calcMp(steps: readonly ComboStep[]): number {
     if (effect === 'obsess') continue
 
     const prev = steps[index - 1]
-    const consumesAll = skill.mp === 'all'
+    const baseMp = getBaseMp(skill, index === 0, index === lastIndex)
+    const consumesAll = baseMp === 'all'
     // 全MPを消費するスキルは、その時点の残りMPを元に軽減などを計算する
-    let mp = skill.mp === 'all' ? Math.max(MAX_MP - sum, 0) : skill.mp
+    let mp = baseMp === 'all' ? Math.max(MAX_MP - sum, 0) : baseMp
 
     // 前が反射(成功)なら-100(0未満にはならない)
     if (prev?.effect === 'reflexion_success') mp = Math.max(mp - 100, 0)
